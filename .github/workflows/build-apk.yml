@@ -14,14 +14,13 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: 🛠️ Create Gradle wrapper FIRST
+      - name: 📥 Download Gradle wrapper script
         run: |
-          sudo apt-get update
-          sudo apt-get install -y gradle
-          gradle wrapper --gradle-version 8.2
-          chmod +x gradlew
+          curl -L https://raw.githubusercontent.com/gradle/gradle/v8.2.0/gradle/wrapper/gradlew -o gradlew
+          curl -L https://raw.githubusercontent.com/gradle/gradle/v8.2.0/gradle/wrapper/gradlew.bat -o gradlew.bat
+          chmod +x gradlew gradlew.bat
 
-      - name: 📦 Build APK
+      - name: 🛠️ Build APK
         run: ./gradlew assembleDebug --no-daemon
 
       - name: 📥 Download APK
