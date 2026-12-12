@@ -27,5 +27,4 @@ android {
 }
 
 dependencies {
-    // Empty = no extra libraries needed if using basic Activity
 }
