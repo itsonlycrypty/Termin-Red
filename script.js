@@ -25,7 +25,16 @@ terminalInput.addEventListener('keydown', async (e) => {
         terminalOutput.innerHTML += `<div class="red-text">root@terminred:~# ${command}</div>`;
 
         if(command === 'help'){
-            terminalOutput.innerHTML += `<div class="green-text">Available demo commands: help, clear, echo</div>`;
+            terminalOutput.innerHTML += `<div class="green-text">
+══════════════════════════════════════════════════
+            TERMINRED HELP MENU
+══════════════════════════════════════════════════
+help        → Show this help menu
+clear       → Clear the entire terminal screen
+echo [text] → Print your custom text to the screen
+about       → Show TerminRed project information
+══════════════════════════════════════════════════
+            </div>`;
         } else if(command === 'clear'){
             terminalOutput.innerHTML = `<div class="red-text">══════════════════════════════════════════════════</div>
 <div class="green-text">  Welcome to TerminRed Web Shell</div>
@@ -33,8 +42,14 @@ terminalInput.addEventListener('keydown', async (e) => {
 <div class="red-text">══════════════════════════════════════════════════</div>`;
         } else if(command.startsWith('echo ')){
             terminalOutput.innerHTML += `<div class="green-text">${command.substring(5)}</div>`;
+        } else if(command === 'about'){
+            terminalOutput.innerHTML += `<div class="green-text">
+TerminRed v1.0
+Red / Black Matrix Hacker‑Themed Terminal & Code Editor
+══════════════════════════════════════════════════
+            </div>`;
         } else {
-            terminalOutput.innerHTML += `<div class="red-text">[DEMO MODE] Backend not connected</div>`;
+            terminalOutput.innerHTML += `<div class="red-text">[DEMO] Command not recognized! Type help to see available commands.</div>`;
         }
         terminalInput.value = '';
     }
