@@ -14,13 +14,19 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: ✅ Set execute permission
+      - name: 🚀 Generate ALL Gradle files automatically
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gradle
+          gradle wrapper --gradle-version 8.2
+
+      - name: ✅ Set permissions
         run: chmod +x gradlew
 
       - name: 🛠️ Build APK
         run: ./gradlew assembleDebug --no-daemon
 
-      - name: 📥 Download your APK!
+      - name: 📥 Download APK
         uses: actions/upload-artifact@v4
         with:
           name: TerminRed-APK
