@@ -27,4 +27,6 @@ android {
 }
 
 dependencies {
+    // 👇 ADD THIS LINE
+    implementation "androidx.appcompat:appcompat:1.6.1"
 }
