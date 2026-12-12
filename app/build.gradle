@@ -1,5 +1,5 @@
 plugins {
-    id 'com.android.application' version '8.2.0'
+    id 'com.android.application'
 }
 
 android {
@@ -27,5 +27,5 @@ android {
 }
 
 dependencies {
-    implementation 'androidx.appcompat:appcompat:1.6.1'
+    // Empty = no extra libraries needed if using basic Activity
 }
