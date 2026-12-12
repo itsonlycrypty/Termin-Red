@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TerminRed</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="matrix-bg"></div>
+    <div class="main-container">
+        <header class="header">
+            <pre class="logo">
+██████╗ ███████╗██████╗ ███╗   ███╗██████╗ ███████╗
+██╔══██╗██╔════╝██╔══██╗████╗ ████║██╔══██╗██╔════╝
+██████╔╝█████╗  ██████╔╝██╔████╔██║██████╔╝█████╗  
+██╔══██╗██╔══╝  ██╔══██╗██║╚██╔╝██║██╔══██╗██╔══╝  
+██║  ██║███████╗██║  ██║██║ ╚═╝ ██║██████╔╝███████╗
+╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚═╝     ╚═╝╚═════╝ ╚══════╝
+            </pre>
+            <div class="tabs">
+                <button id="tabTerminal" class="tab active">> TERMINAL</button>
+                <button id="tabEditor" class="tab">{ } CODE EDITOR</button>
+            </div>
+        </header>
+
+        <div id="terminalPanel" class="panel">
+            <div class="terminal-window">
+                <div id="terminalOutput">
+                    <div class="red-text">══════════════════════════════════════════════════</div>
+                    <div class="green-text">  Welcome to TerminRed Web Shell</div>
+                    <div class="green-text">  Type 'help' to list available demo commands</div>
+                    <div class="red-text">══════════════════════════════════════════════════</div>
+                </div>
+                <div class="command-line">
+                    <span class="prompt">root@terminred:~# </span>
+                    <input type="text" id="terminalInput" autocomplete="off" autofocus>
+                </div>
+            </div>
+        </div>
+
+        <div id="editorPanel" class="panel hidden">
+            <div class="editor-top-bar">
+                <select id="languageSelector">
+                    <option>python</option>
+                    <option>javascript</option>
+                    <option>java</option>
+                    <option>c</option>
+                    <option>cpp</option>
+                    <option>html</option>
+                    <option>css</option>
+                    <option>php</option>
+                    <option>rust</option>
+                </select>
+                <button id="runCodeBtn">▶ RUN</button>
+                <button id="saveCodeBtn">💾 SAVE</button>
+            </div>
+            <textarea id="codeEditor"></textarea>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
