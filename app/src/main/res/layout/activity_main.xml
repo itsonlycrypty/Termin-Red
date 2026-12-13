@@ -2,14 +2,120 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:gravity="center"
+    android:background="#000000"
     android:orientation="vertical">
 
+    <!-- Boot Screen -->
     <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="TerminRed — Working ✅"
-        android:textSize="20sp"
-        android:textColor="#FFFFFF"/>
+        android:id="@+id/boot_text"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:padding="24dp"
+        android:text="[*] Booting TerminRed..."
+        android:textColor="#FF0000"
+        android:textSize="14sp"
+        android:fontFamily="monospace"/>
 
+    <!-- Main UI (hidden at start) -->
+    <LinearLayout
+        android:id="@+id/main_ui"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <!-- Tab Bar -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            
+            <Button
+                android:id="@+id/tab_terminal"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:text="TERMINAL"
+                android:textColor="#FFFFFF"
+                android:background="#E53935"
+                android:textSize="12sp"/>
+            
+            <Button
+                android:id="@+id/tab_editor"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:text="CODE EDITOR"
+                android:textColor="#FFFFFF"
+                android:background="#222222"
+                android:textSize="12sp"/>
+        </LinearLayout>
+
+        <!-- Terminal Output -->
+        <TextView
+            android:id="@+id/terminal_output"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="#0A0A0A"
+            android:textColor="#FF5555"
+            android:padding="12dp"
+            android:textSize="13sp"
+            android:fontFamily="monospace"
+            android:scrollbars="vertical"/>
+
+        <!-- Code Editor (hidden by default) -->
+        <LinearLayout
+            android:id="@+id/editor_layout"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:visibility="gone">
+            
+            <EditText
+                android:id="@+id/code_editor"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="#111111"
+                android:textColor="#FF8888"
+                android:padding="12dp"
+                android:textSize="13sp"
+                android:fontFamily="monospace"
+                android:gravity="top|left"
+                android:hint="// Write your code here..."
+                android:textColorHint="#666666"/>
+        </LinearLayout>
+
+        <!-- Command Input -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:background="#111111"
+            android:padding="8dp">
+            
+            <EditText
+                android:id="@+id/command_input"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:background="#222222"
+                android:textColor="#FFFFFF"
+                android:paddingLeft="12dp"
+                android:textSize="13sp"
+                android:hint="Type a command..."
+                android:textColorHint="#888888"/>
+            
+            <Button
+                android:id="@+id/send_btn"
+                android:layout_width="70dp"
+                android:layout_height="44dp"
+                android:text="RUN"
+                android:background="#E53935"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp"
+                android:layout_marginStart="8dp"/>
+        </LinearLayout>
+    </LinearLayout>
 </LinearLayout>
