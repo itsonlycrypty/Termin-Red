@@ -1,4 +1,4 @@
-package com.crypty.terminred.app;
+package com.terminred.app;
 
 import androidx.appcompat.app.AppCompatActivity;
 import android.os.Bundle;
@@ -7,8 +7,7 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 
-// ✅ Critical import — fixes "package R does not exist"
-import com.crypty.terminred.app.R;
+import com.terminred.app.R;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -27,7 +26,6 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        // Initialize all views
         bootText = findViewById(R.id.boot_text);
         terminalOutput = findViewById(R.id.terminal_output);
         commandInput = findViewById(R.id.command_input);
@@ -38,7 +36,6 @@ public class MainActivity extends AppCompatActivity {
         tabEditor = findViewById(R.id.tab_editor);
         main_ui = findViewById(R.id.main_ui);
 
-        // Boot sequence animation
         bootText.setVisibility(View.VISIBLE);
         main_ui.setVisibility(View.GONE);
 
@@ -47,7 +44,6 @@ public class MainActivity extends AppCompatActivity {
             main_ui.setVisibility(View.VISIBLE);
         }, 3000);
 
-        // Tab switching
         tabTerminal.setOnClickListener(v -> {
             terminalOutput.setVisibility(View.VISIBLE);
             editorLayout.setVisibility(View.GONE);
@@ -58,13 +54,11 @@ public class MainActivity extends AppCompatActivity {
             editorLayout.setVisibility(View.VISIBLE);
         });
 
-        // Send command button
         sendBtn.setOnClickListener(v -> {
             String command = commandInput.getText().toString().trim();
             if (!command.isEmpty()) {
                 terminalOutput.append("> " + command + "\n");
                 commandInput.setText("");
-                // Simple command handling
                 handleCommand(command);
             }
         });
