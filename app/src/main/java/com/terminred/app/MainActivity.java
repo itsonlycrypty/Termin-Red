@@ -6,83 +6,57 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
+import android.widget.ScrollView;
 
 import com.terminred.app.R;
 
 public class MainActivity extends AppCompatActivity {
 
-    private TextView bootText;
+    // Boot & Main UI
+    private TextView bootText, bootStatus;
+    private View main_ui;
+
+    // Terminal
     private TextView terminalOutput;
     private EditText commandInput;
     private Button sendBtn;
-    private View editorLayout;
-    private TextView editorText;
-    private View tabTerminal;
-    private View tabEditor;
-    private View main_ui;
+    private View terminalPanel, editorPanel;
+    private TextView tabTerminal, tabEditor;
+
+    // Code Editor — ALL NEW FEATURES ADDED
+    private EditText codeEditor;
+    private TextView codeOutput, lineNumbers;
+    private Button btnNew, btnSave, btnClear, btnRunCode;
+
+    // Privacy Policy — ADDED
+    private TextView privacyBtn, privacyText;
+    private View privacyOverlay;
+    private Button closePrivacy;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        // ===== INITIALIZE ALL VIEWS =====
         bootText = findViewById(R.id.boot_text);
+        bootStatus = findViewById(R.id.boot_status);
+        main_ui = findViewById(R.id.main_ui);
+
         terminalOutput = findViewById(R.id.terminal_output);
         commandInput = findViewById(R.id.command_input);
         sendBtn = findViewById(R.id.send_btn);
-        editorLayout = findViewById(R.id.editor_layout);
-        editorText = findViewById(R.id.code_editor);
+        terminalPanel = findViewById(R.id.terminal_panel);
+        editorPanel = findViewById(R.id.editor_panel);
         tabTerminal = findViewById(R.id.tab_terminal);
         tabEditor = findViewById(R.id.tab_editor);
-        main_ui = findViewById(R.id.main_ui);
 
-        bootText.setVisibility(View.VISIBLE);
-        main_ui.setVisibility(View.GONE);
+        codeEditor = findViewById(R.id.code_editor);
+        codeOutput = findViewById(R.id.code_output);
+        lineNumbers = findViewById(R.id.line_numbers);
+        btnNew = findViewById(R.id.btn_new);
+        btnSave = findViewById(R.id.btn_save);
+        btnClear = findViewById(R.id.btn_clear);
+        btnRunCode = findViewById(R.id.btn_run_code);
 
-        new android.os.Handler().postDelayed(() -> {
-            bootText.setVisibility(View.GONE);
-            main_ui.setVisibility(View.VISIBLE);
-        }, 3000);
-
-        tabTerminal.setOnClickListener(v -> {
-            terminalOutput.setVisibility(View.VISIBLE);
-            editorLayout.setVisibility(View.GONE);
-        });
-
-        tabEditor.setOnClickListener(v -> {
-            terminalOutput.setVisibility(View.GONE);
-            editorLayout.setVisibility(View.VISIBLE);
-        });
-
-        sendBtn.setOnClickListener(v -> {
-            String command = commandInput.getText().toString().trim();
-            if (!command.isEmpty()) {
-                terminalOutput.append("> " + command + "\n");
-                commandInput.setText("");
-                handleCommand(command);
-            }
-        });
-    }
-
-    private void handleCommand(String cmd) {
-        String response;
-        switch (cmd.toLowerCase()) {
-            case "help":
-                response = "Available commands:\nhelp    - Show this message\nclear   - Clear terminal\nabout   - About TerminRed\n";
-                break;
-            case "clear":
-                terminalOutput.setText("");
-                response = "";
-                break;
-            case "about":
-                response = "TerminRed v1.0\nA Red Terminal Emulator\nCreated by Crypty\n";
-                break;
-            default:
-                response = "Command not recognized: " + cmd + "\nType 'help' for available commands.\n";
-                break;
-        }
-        if (!response.isEmpty()) {
-            terminalOutput.append(response);
-        }
-    }
-}
+        privacyBtn = findViewById
