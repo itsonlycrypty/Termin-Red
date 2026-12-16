@@ -3,11 +3,11 @@ plugins {
 }
 
 android {
-    namespace "com.crypty.terminred"
+    namespace "com.terminred.app"
     compileSdk 34
 
     defaultConfig {
-        applicationId "com.crypty.terminred"
+        applicationId "com.terminred.app"
         minSdk 24
         targetSdk 34
         versionCode 1
