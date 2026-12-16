@@ -154,7 +154,6 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:hint="Type a command..."
-                    android:hintTextColor="#555555"
                     android:background="#1A1A1A"
                     android:textColor="#FFFFFF"
                     android:textSize="13sp"
@@ -261,7 +260,6 @@
                     android:fontFamily="monospace"
                     android:gravity="top"
                     android:hint="# Write your code here..."
-                    android:hintTextColor="#336633"
                     android:inputType="textMultiLine|textNoSuggestions"
                     android:padding="8dp"
                     android:scrollbars="vertical" />
