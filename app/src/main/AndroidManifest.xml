@@ -1,26 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.crypty.terminred">
-
-    <!-- STORAGE PERMISSIONS -->
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
-    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
-    
-    <!-- DISPLAY OVER OTHER APPS -->
-    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
-    
-    <!-- INTERNET -->
-    <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <application
         android:allowBackup="true"
-        android:icon="@mipmap/ic_launcher"
-        android:label="TERMIN-RED"
-        android:theme="@style/Theme.AppCompat.DayNight.NoActionBar">
+        android:icon="@drawable/ic_launcher"
+        android:label="TerminRed"
+        android:roundIcon="@drawable/ic_launcher"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.AppCompat.Light.NoActionBar">
         
-        <!-- SPLASH/PRIVACY FIRST LAUNCH -->
         <activity
             android:name=".MainActivity"
             android:exported="true">
@@ -29,12 +17,6 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
-        <activity android:name=".LoginActivity" android:exported="false" />
-        <activity android:name=".SignupActivity" android:exported="false" />
-        <activity android:name=".TerminalActivity" android:exported="false" />
-        <activity android:name=".CodeEditorActivity" android:exported="false" />
-        <activity android:name=".ProfileActivity" android:exported="false" />
-        
     </application>
+
 </manifest>
