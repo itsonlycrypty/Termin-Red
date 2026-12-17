@@ -1,6 +1,5 @@
-package com.crypty.terminred;
+package com.terminred.app;
 
-import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
@@ -9,40 +8,48 @@ import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
-import org.json.JSONObject;
-import java.io.*;
-import java.net.HttpURLConnection;
-import java.net.URL;
 
 public class SignupActivity extends AppCompatActivity {
-    private EditText userInput, emailInput, passInput, confirmPassInput;
-    private static final String SERVER_URL = "https://your-server-url.com/api/"; // ← REPLACE
+
+    EditText etUser, etPass, etConfirm;
+    Button btnSignup;
+    TextView tvLogin;
+    SharedPreferences prefs;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_signup);
 
-        userInput = findViewById(R.id.signup_username);
-        emailInput = findViewById(R.id.signup_email);
-        passInput = findViewById(R.id.signup_password);
-        confirmPassInput = findViewById(R.id.signup_confirm);
-        Button signupBtn = findViewById(R.id.btn_signup);
-        TextView goLogin = findViewById(R.id.go_login);
+        prefs = getSharedPreferences("TerminRedPrefs", MODE_PRIVATE);
+        etUser = findViewById(R.id.et_new_user);
+        etPass = findViewById(R.id.et_new_pass);
+        etConfirm = findViewById(R.id.et_confirm_pass);
+        btnSignup = findViewById(R.id.btn_signup);
+        tvLogin = findViewById(R.id.tv_goto_login);
 
-        signupBtn.setOnClickListener(v -> attemptSignup());
-        goLogin.setOnClickListener(v -> finish());
+        btnSignup.setOnClickListener(v -> {
+            String user = etUser.getText().toString().trim();
+            String pass = etPass.getText().toString().trim();
+            String confirm = etConfirm.getText().toString().trim();
+
+            if (user.isEmpty() || pass.isEmpty() || confirm.isEmpty()) {
+                Toast.makeText(this, "Fill all fields", Toast.LENGTH_SHORT).show();
+            } else if (!pass.equals(confirm)) {
+                Toast.makeText(this, "Passwords do not match", Toast.LENGTH_SHORT).show();
+            } else if (pass.length() < 4) {
+                Toast.makeText(this, "Password too short", Toast.LENGTH_SHORT).show();
+            } else {
+                prefs.edit()
+                    .putString("username", user)
+                    .putString("password", pass)
+                    .apply();
+                Toast.makeText(this, "Account created!", Toast.LENGTH_SHORT).show();
+                startActivity(new Intent(this, LoginActivity.class));
+                finish();
+            }
+        });
+
+        tvLogin.setOnClickListener(v -> finish());
     }
-
-    private void attemptSignup() {
-        String user = userInput.getText().toString().trim();
-        String email = emailInput.getText().toString().trim();
-        String pass = passInput.getText().toString().trim();
-        String confirm = confirmPassInput.getText().toString().trim();
-
-        if (user.isEmpty() || email.isEmpty() || pass.isEmpty()) {
-            Toast.makeText(this, "Fill all fields", Toast.LENGTH_SHORT).show();
-            return;
-        }
-        if (!pass.equals(confirm)) {
-            Toast.makeText(this, "Passwords don't match", Toast
+}
