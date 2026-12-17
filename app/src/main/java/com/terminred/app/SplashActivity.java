@@ -36,7 +36,7 @@ public class SplashActivity extends AppCompatActivity {
         dialog.setCancelable(false);
 
         Button accept = dialog.findViewById(R.id.btn_accept_privacy);
-        TextView decline = dialog.findViewById(R.id.btn_decline_privacy);
+        Button decline = dialog.findViewById(R.id.btn_decline_privacy);
 
         accept.setOnClickListener(v -> {
             prefs.edit().putBoolean("privacy_accepted", true).apply();
